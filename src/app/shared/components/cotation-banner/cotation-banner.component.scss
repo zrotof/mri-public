@@ -24,8 +24,7 @@
                 font-size: clamp(1.85rem, 3.5vw, 2.5rem);
                 font-weight: 800;
                 letter-spacing: -1px;
-                line-height: 1;
-                margin: 0;
+                line-height: 1.25;
             }
 
             p {
@@ -72,7 +71,6 @@
             object-fit: contain;
             right: 3rem;
             bottom: 0;
-            max-height: 90%;
             height: auto;
             pointer-events: none;
             transition: all 0.3s ease;

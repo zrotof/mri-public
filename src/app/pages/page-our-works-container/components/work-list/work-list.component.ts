@@ -1,8 +1,6 @@
 import { Component, input, ViewEncapsulation } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { NgOptimizedImage } from '@angular/common';
-import { Project } from '../../../../core/models/project';
-
+import { Project, ProjectSummary } from '../../../../core/models/project';
+import { ProjectCardComponent } from '../../../../shared/components/project-card/project-card.component';
 
 @Component({
   selector: 'app-work-list',
@@ -10,11 +8,10 @@ import { Project } from '../../../../core/models/project';
   styleUrl: './work-list.component.scss',
   encapsulation: ViewEncapsulation.None,
   imports: [
-    NgOptimizedImage,
-    RouterLink
+    ProjectCardComponent
   ]
 })
 
 export class WorkListComponent {
-  projects = input.required<any>();
+  projects = input.required<(Project | ProjectSummary)[]>();
 }

@@ -19,19 +19,23 @@ export const PROJECTS: Project[] = [
     ],
 
     featuredImages: [
-      'https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg',
-      'https://images.pexels.com/photos/1648776/pexels-photo-1648776.jpeg',
-      'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg',
-      'https://images.pexels.com/photos/1571468/pexels-photo-1571468.jpeg'
+      {
+        src: 'https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg',
+        alt: 'Façade extérieure et restructuration contemporaine de villa à Saint-Cloud'
+      },
+      {
+        src: 'https://images.pexels.com/photos/1648776/pexels-photo-1648776.jpeg',
+        alt: 'Restructuration du séjour cathédrale avec verrière d’angle et baies vitrées à Saint-Cloud'
+      },
+      {
+        src: 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg',
+        alt: 'Cuisine d’architecte ouverte et agencement haut de gamme sur mesure'
+      },
+      {
+        src: 'https://images.pexels.com/photos/1571468/pexels-photo-1571468.jpeg',
+        alt: 'Suite parentale contemporaine et finitions soignées en Île-de-France'
+      }
     ],
-    featuredImageAlts: [
-      'Façade extérieure et restructuration contemporaine de villa à Saint-Cloud',
-      'Restructuration du séjour cathédrale avec verrière d’angle et baies vitrées à Saint-Cloud',
-      'Cuisine d’architecte ouverte et agencement haut de gamme sur mesure',
-      'Suite parentale contemporaine et finitions soignées en Île-de-France'
-    ],
-    coverImage:
-      'https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg',
 
     renovationTypes: [
       'Restructuration intérieure',
@@ -40,10 +44,15 @@ export const PROJECTS: Project[] = [
       'Menuiserie sur-mesure'
     ],
 
+    specs: {
+      bedrooms: 5,
+      bathrooms: 3,
+      roomsCount: 9,
+      area: '350 m²'
+    },
+
     keyFigures: [
-      { label: 'Surface', icon: 'pi pi-home', value: '350 m²' },
       { label: 'Durée', icon: 'pi pi-clock', value: '8 mois' },
-      { label: 'Lieu', icon: 'pi pi-map-marker', value: 'Saint-Cloud (92)' },
       { label: 'Budget', icon: 'pi pi-tag', value: '890 000 €' },
       { label: 'Performance', icon: 'pi pi-chart-line', value: 'DPE E → A' }
     ],
@@ -239,17 +248,19 @@ export const PROJECTS: Project[] = [
     ],
 
     featuredImages: [
-      'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg',
-      'https://images.pexels.com/photos/1571468/pexels-photo-1571468.jpeg',
-      'https://images.pexels.com/photos/1648776/pexels-photo-1648776.jpeg'
+      {
+        src: 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg',
+        alt: 'Restauration de moulures et parquet en point de Hongrie dans un appartement haussmannien à Paris 16e'
+      },
+      {
+        src: 'https://images.pexels.com/photos/1571468/pexels-photo-1571468.jpeg',
+        alt: 'Double séjour lumineux avec bibliothèque sur mesure et cheminée d’époque à Paris'
+      },
+      {
+        src: 'https://images.pexels.com/photos/1648776/pexels-photo-1648776.jpeg',
+        alt: 'Rénovation contemporaine des pièces d’eau et isolation phonique renforcée'
+      }
     ],
-    featuredImageAlts: [
-      'Restauration de moulures et parquet en point de Hongrie dans un appartement haussmannien à Paris 16e',
-      'Double séjour lumineux avec bibliothèque sur mesure et cheminée d’époque à Paris',
-      'Rénovation contemporaine des pièces d’eau et isolation phonique renforcée'
-    ],
-    coverImage:
-      'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg',
 
     renovationTypes: [
       'Restauration patrimoniale',
@@ -258,10 +269,15 @@ export const PROJECTS: Project[] = [
       'Isolation acoustique'
     ],
 
+    specs: {
+      bedrooms: 3,
+      bathrooms: 2,
+      roomsCount: 6,
+      area: '180 m²'
+    },
+
     keyFigures: [
-      { label: 'Surface', icon: 'pi pi-home', value: '180 m²' },
       { label: 'Durée', icon: 'pi pi-clock', value: '15 semaines' },
-      { label: 'Lieu', icon: 'pi pi-map-marker', value: 'Paris 16e' },
       { label: 'Budget', icon: 'pi pi-tag', value: '420 000 €' },
       { label: 'Performance', icon: 'pi pi-chart-line', value: 'DPE F → C' }
     ],
@@ -285,17 +301,19 @@ export const PROJECTS: Project[] = [
     ],
 
     featuredImages: [
-      'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg',
-      'https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg',
-      'https://images.pexels.com/photos/1648776/pexels-photo-1648776.jpeg'
+      {
+        src: 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg',
+        alt: 'Extension contemporaine de maison à toit plat et baies aluminium à Saint-Germain-en-Laye'
+      },
+      {
+        src: 'https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg',
+        alt: 'Rénovation thermique globale ITE et surélévation de toiture dans les Yvelines 78'
+      },
+      {
+        src: 'https://images.pexels.com/photos/1648776/pexels-photo-1648776.jpeg',
+        alt: 'Pièce de vie lumineuse ouverte de plain-pied sur terrasse et jardin paysager'
+      }
     ],
-    featuredImageAlts: [
-      'Extension contemporaine de maison à toit plat et baies aluminium à Saint-Germain-en-Laye',
-      'Rénovation thermique globale ITE et surélévation de toiture dans les Yvelines 78',
-      'Pièce de vie lumineuse ouverte de plain-pied sur terrasse et jardin paysager'
-    ],
-    coverImage:
-      'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg',
 
     renovationTypes: [
       'Extension maison 78',
@@ -305,10 +323,15 @@ export const PROJECTS: Project[] = [
       'Menuiseries aluminium'
     ],
 
+    specs: {
+      bedrooms: 4,
+      bathrooms: 2,
+      roomsCount: 7,
+      area: '220 m²'
+    },
+
     keyFigures: [
-      { label: 'Surface', icon: 'pi pi-home', value: '220 m²' },
       { label: 'Durée', icon: 'pi pi-clock', value: '6 mois' },
-      { label: 'Lieu', icon: 'pi pi-map-marker', value: 'Saint-Germain-en-Laye' },
       { label: 'Budget', icon: 'pi pi-tag', value: '480 000 €' },
       { label: 'Performance', icon: 'pi pi-chart-line', value: 'DPE E → A' }
     ],

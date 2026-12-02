@@ -238,7 +238,7 @@ export class SeoService {
           name: project.title,
           description: project.shortDescription,
           url: projectUrl,
-          image: project.featuredImages?.[0] || project.coverImage || '',
+          image: project.featuredImages?.[0]?.src || '',
           locationCreated: {
             '@type': 'Place',
             name: `${project.location}, ${deptInfo}`,
@@ -268,7 +268,7 @@ export class SeoService {
           '@id': `${projectUrl}#case-study`,
           headline: `${project.title} à ${project.location}`,
           description: project.shortDescription,
-          image: project.featuredImages?.[0] || project.coverImage || '',
+          image: project.featuredImages?.[0]?.src || '',
           author: {
             '@type': 'Organization',
             name: 'Ma Rénovation Immobilière'
@@ -333,7 +333,7 @@ export class SeoService {
     }
 
     // Extraction des chiffres clés pour enrichir la meta description
-    const surface = project.keyFigures?.find((k: any) => k.value?.includes('m²'))?.value;
+    const surface = project.specs?.area || project.keyFigures?.find((k: any) => k.value?.includes('m²'))?.value;
     const dpe = project.keyFigures?.find((k: any) => k.value?.includes('DPE'))?.value;
 
     const surfaceText = surface ? ` (${surface})` : '';
@@ -355,7 +355,7 @@ export class SeoService {
       title,
       description,
       keywords,
-      image: project.featuredImages?.[0] || project.coverImage || ''
+      image: project.featuredImages?.[0]?.src || ''
     });
 
     // Injection Schema.org/Project et LocalBusiness

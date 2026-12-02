@@ -26,7 +26,12 @@ import {
   faCalendarCheck,
   faAward,
   faGem,
-  faHandshake
+  faHandshake,
+  faBed,
+  faBath,
+  faDoorOpen,
+  faRulerCombined,
+  faBuilding
 } from '@fortawesome/free-solid-svg-icons';
 
 import {
@@ -114,6 +119,16 @@ export class ConvertStringLabelToFontawesomeIconPipe implements PipeTransform {
         return faGem;
       case 'faHandshake':
         return faHandshake;
+      case 'faBed':
+        return faBed;
+      case 'faBath':
+        return faBath;
+      case 'faDoorOpen':
+        return faDoorOpen;
+      case 'faRulerCombined':
+        return faRulerCombined;
+      case 'faBuilding':
+        return faBuilding;
       case 'faWhatsapp':
         return faWhatsapp
       case 'faXmark':

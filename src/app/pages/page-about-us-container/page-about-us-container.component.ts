@@ -15,7 +15,6 @@ import { AboutWorkProcessComponent } from "./components/about-work-process/about
     AboutOurServicesComponent,
     AboutQuotationComponent,
     AboutWorkProcessComponent,
-    AboutOurTeamsComponent,
     AboutMoreComponent,
 ]
 })

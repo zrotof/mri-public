@@ -2,6 +2,7 @@ import { Component, Input, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ConvertStringLabelToFontawesomeIconPipe } from '../../../core/pipes/convertStringLabelToFontawesomeIcon/convert-string-label-to-fontawesome-icon.pipe';
+import { GsapBlockFadeInScrollTriggerDirective } from '../../directives/gsap-block-fade-in-scroll-trigger/gsap-block-fade-in-scroll-trigger.directive';
 
 export interface ReassuranceItem {
   icon: string;
@@ -19,7 +20,8 @@ export interface ReassuranceItem {
   imports: [
     CommonModule,
     FontAwesomeModule,
-    ConvertStringLabelToFontawesomeIconPipe
+    ConvertStringLabelToFontawesomeIconPipe,
+    GsapBlockFadeInScrollTriggerDirective
   ]
 })
 export class ReassuranceBannerComponent {
@@ -28,19 +30,19 @@ export class ReassuranceBannerComponent {
       icon: 'farFileLines',
       title: 'Étude & devis sous 48h',
       description: 'Visite sur site et chiffrage détaillé poste par poste en 48h. Transparent, précis et sans mauvaise surprise.',
-      image: 'images/home/hero-carousel/maison-2.jpg'
+      image: 'images/reassurance-banner/visite-sur-site.webp'
     },
     {
       icon: 'farHandshake',
       title: 'Interlocuteur unique dédié',
       description: 'Un chef de projet dédié coordonne tous les corps d’état et pilote votre chantier de A à Z en toute sérénité.',
-      image: 'images/projects/travaux-renovation-saint-germain-en-laye.jpg'
+      image: 'images/home/hero-carousel/maison.jpg'
     },
     {
       icon: 'farCalendarCheck',
       title: 'Planning & délais maîtrisés',
       description: 'Un calendrier clair et contractuel fixé dès le départ. Nous nous engageons fermement sur la date de livraison.',
-      image: 'images/home/hero-carousel/maison.jpg'
+      image: 'images/projects/travaux-renovation-saint-germain-en-laye.jpg'
     },
     {
       icon: 'farGem',

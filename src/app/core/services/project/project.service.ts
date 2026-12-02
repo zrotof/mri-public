@@ -1,6 +1,6 @@
-import { computed, Injectable, signal, WritableSignal } from '@angular/core';
+import { computed, Injectable, Signal, signal, WritableSignal } from '@angular/core';
 import { PROJECTS } from '../../../shared/constants/projects.constant';
-import { Project } from '../../models/project';
+import { Project, ProjectSummary } from '../../models/project';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +11,7 @@ export class ProjectService {
   private projectsSignal = signal<Project[]>(PROJECTS);
 
   // SUMMARY (liste légère)
-  getProjectsSummary(isTop?: boolean) {
+  getProjectsSummary(isTop?: boolean): Signal<ProjectSummary[]> {
     return computed(() =>
       this.projectsSignal()
         .filter(p => isTop ? p.isTop : true)
@@ -20,10 +20,10 @@ export class ProjectService {
           slug: p.slug,
           title: p.title,
           location: p.location,
-          coverImage: p.coverImage ?? p.featuredImages?.[0] ?? '',
           featuredImages: p.featuredImages,
           shortDescription: p.shortDescription,
-          renovationTypes: p.renovationTypes
+          renovationTypes: p.renovationTypes,
+          specs: p.specs
         }))
     );
   }

@@ -9,6 +9,23 @@
       }
     </h1>
 
+    @if (project()?.specs; as specs) {
+    <div class="project-specs-badge-bar">
+      @if (specs.bedrooms) {
+      <span class="spec-item"><fa-icon [icon]="'faBed' | convertStringLabelToFontawesomeIcon"></fa-icon> {{ specs.bedrooms }} Chambres</span>
+      }
+      @if (specs.bathrooms) {
+      <span class="spec-item"><fa-icon [icon]="'faBath' | convertStringLabelToFontawesomeIcon"></fa-icon> {{ specs.bathrooms }} Salles de bain</span>
+      }
+      @if (specs.roomsCount) {
+      <span class="spec-item"><fa-icon [icon]="'faDoorOpen' | convertStringLabelToFontawesomeIcon"></fa-icon> {{ specs.roomsCount }} Pièces</span>
+      }
+      @if (specs.area) {
+      <span class="spec-item"><fa-icon [icon]="'faRulerCombined' | convertStringLabelToFontawesomeIcon"></fa-icon> {{ specs.area }}</span>
+      }
+    </div>
+    }
+
     @if (mergedIntroDescription()) {
     <div class="intro-description-wrapper">
       <p class="intro-lead-p">{{ mergedIntroDescription() }}</p>
@@ -35,7 +52,7 @@
     <div class="carousel-track" [style.transform]="'translateX(' + (-currentSlideIndex() * 100) + '%)'">
       @for (image of images(); track $index) {
       <div class="carousel-slide" [class.active]="$index === currentSlideIndex()">
-        <img [ngSrc]="image" [alt]="getImageAlt($index)" fill [priority]="$index === 0">
+        <img [ngSrc]="image.src" [alt]="getImageAlt($index)" fill [priority]="$index === 0">
       </div>
       }
     </div>
@@ -49,12 +66,6 @@
     <button type="button" class="carousel-nav-btn next" (click)="nextSlide()" aria-label="Photo suivante">
       <i class="pi pi-chevron-right"></i>
     </button>
-
-    <!-- Badge compteur -->
-    <div class="carousel-counter-badge">
-      <i class="pi pi-images"></i>
-      <span>{{ currentSlideIndex() + 1 }} / {{ images().length }}</span>
-    </div>
 
     <!-- Puces indicateurs -->
     <div class="carousel-dots" role="tablist">

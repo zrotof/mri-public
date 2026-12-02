@@ -1,0 +1,39 @@
+<article class="project-card-item" [routerLink]="['/nos-realisations', project().slug]">
+  <div class="image-wrapper">
+    @if (coverImageUrl()) {
+    <img [ngSrc]="coverImageUrl()"
+      [alt]="project().title + ' à ' + project().location + ' - Rénovation immobilière MRI'" fill>
+    }
+    @if (project().renovationTypes.length) {
+    <ul class="renovation-types">
+      @for (renovationType of project().renovationTypes; track $index) {
+      <li><app-work-type [workType]="renovationType"></app-work-type></li>
+      }
+    </ul>
+    }
+  </div>
+
+  <div class="texts">
+    <h3>{{ project().title }}</h3>
+
+    @if (project().specs; as specs) {
+    <div class="specs-line">
+      @if (specs.bedrooms) {
+      <span class="spec-item"><fa-icon [icon]="'faBed' | convertStringLabelToFontawesomeIcon"></fa-icon> {{ specs.bedrooms }} Chambres</span>
+      }
+      @if (specs.bathrooms) {
+      <span class="sep">•</span>
+      <span class="spec-item"><fa-icon [icon]="'faBath' | convertStringLabelToFontawesomeIcon"></fa-icon> {{ specs.bathrooms }} Sdb</span>
+      }
+      @if (specs.area) {
+      <span class="sep">•</span>
+      <span class="spec-item"><fa-icon [icon]="'faRulerCombined' | convertStringLabelToFontawesomeIcon"></fa-icon> {{ specs.area }}</span>
+      }
+    </div>
+    }
+
+    <button type="button" class="btn-more" [attr.aria-label]="'Découvrir le projet ' + project().title">
+      Découvrir le projet
+    </button>
+  </div>
+</article>

@@ -1,36 +1,20 @@
-<section class="home-supplier-carousel" aria-label="Marques et outillages partenaires">
+<section class="home-supplier-section" aria-label="Marques et partenaires">
     <div class="content header-container">
-
-        <!-- En-tête de section -->
-        <div class="supplier-header">
-            <h2 appGsapSplitTextFadeInScrollTrigger [isTextSplit]="true" [duration]="0.8" [delay]="0.1">
-                <span>Nous Travaillons Avec</span>
-                <span>Les Plus Grandes Marques Du Bâtiment</span>
+        <div class="header-split">
+            <h2 class="title" appGsapSplitTextFadeInScrollTrigger [isTextSplit]="true" [duration]="0.8" [delay]="0.1">
+                Les Plus Grandes Marques du Bâtiment
             </h2>
-            <p class="supplier-description" appGsapSplitTextFadeInScrollTrigger [isTextSplit]="false" [duration]="0.8" [delay]="0.25">
-                Pour vous garantir des réalisations pérennes, soignées et conformes aux normes les plus strictes, nos artisans et compagnons s’équipent exclusivement des meilleurs outillages et installent des matériaux issus des fabricants leaders.
+            <p class="description" appGsapSplitTextFadeInScrollTrigger [isTextSplit]="false" [duration]="0.8" [delay]="0.25">
+                Nous avons noué des relations durables avec les plus grands fabricants et acteurs majeurs du bâtiment, pour vous garantir des matériaux haut de gamme, des équipements certifiés et une exécution irréprochable.
             </p>
         </div>
 
-        <!-- Carousel PrimeNG des marques -->
-        <div class="carousel-container">
-            <p-carousel 
-                [value]="suppliers" 
-                [numVisible]="5" 
-                [numScroll]="1" 
-                [circular]="true"
-                [autoplayInterval]="3000"
-                [responsiveOptions]="responsiveOptions" 
-                [showIndicators]="false">
-                <ng-template let-supplier #item>
-                    <div class="supplier-card" [attr.aria-label]="supplier.name">
-                        <div class="logo-wrapper">
-                            <img [src]="supplier.image" [alt]="'Logo ' + supplier.name" width="160" height="48" loading="lazy">
-                        </div>
-                    </div>
-                </ng-template>
-            </p-carousel>
+        <div class="suppliers-grid">
+            @for (supplier of suppliers; track supplier.name) {
+                <div class="supplier-item" [attr.aria-label]="supplier.name">
+                    <img [src]="supplier.image" [alt]="'Logo ' + supplier.name" width="150" height="42" loading="lazy">
+                </div>
+            }
         </div>
-
     </div>
 </section>

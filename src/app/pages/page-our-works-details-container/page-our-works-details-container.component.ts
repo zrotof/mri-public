@@ -69,7 +69,7 @@ export default class PageOurWorksDetailsContainerComponent implements AfterViewI
     this.shareService.open({
       title: p.title,
       location: p.location,
-      imageUrl: p.featuredImages?.[0] || p.coverImage,
+      imageUrl: p.featuredImages?.[0]?.src,
       description: p.introDescription?.[0]
     });
   }

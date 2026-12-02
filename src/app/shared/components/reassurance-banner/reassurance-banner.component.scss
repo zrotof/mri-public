@@ -20,9 +20,7 @@
     .strip-card {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        transition: all 0.25s ease-in-out;
-        padding: 1.5rem;
+        padding: 1rem;
         background-color: var(--project-black-tertiary-color);
         border-radius: 8px;
         box-sizing: border-box;
@@ -30,7 +28,9 @@
         &:hover {
             background: rgba(255, 255, 255, 0.08);
             border-color: rgba(109, 153, 7, 0.5);
-            transform: translateY(-3px);
+            // Propriété "translate" (et non "transform") : elle se cumule avec le transform
+            // inline posé par la directive GSAP, sinon le hover serait écrasé
+            translate: 0 -3px;
 
             .strip-icon {
                 color: var(--project-green-primary-color);
@@ -38,68 +38,63 @@
             }
         }
 
-        .icon-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: auto;
-            height: auto;
-            margin-bottom: 1.25rem;
-            flex-shrink: 0;
-            background: transparent;
-            box-shadow: none;
-
-            .strip-icon {
-                font-size: 2.25rem;
-                color: var(--project-green-primary-color);
-                transition: transform 0.25s ease-in-out, color 0.25s ease-in-out;
-                display: inline-block;
-            }
-        }
-
         .strip-text-wrapper {
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
-            align-items: center;
-            gap: 0.55rem;
+            gap: 1rem;
             width: 100%;
+            margin-top: 1.1rem;
 
             .strip-title {
-                font-size: 1.25rem;
+                font-size: 1.1rem;
                 font-weight: 700;
                 color: var(--project-blue-primary-color);
                 line-height: 1.25;
-                text-align: center;
-                max-width: 180px;
-                min-height: 3.2rem;
-                display: flex;
-                align-items: center;
-                justify-content: center;
+                max-width: 170px;
             }
 
             .strip-desc {
-                font-size: 1rem;
+                font-size: 0.95rem;
                 line-height: 1.55;
                 color: var(--project-black-secondary-color);
                 font-weight: 400;
-                text-align: center;
-                height: 7.75rem;
             }
         }
 
         .card-image-wrapper {
+            position: relative;
             width: 100%;
-            height: 175px;
+            height: 250px;
             border-radius: 6px;
             overflow: hidden;
-            margin-top: 0.65rem;
 
             img {
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
                 display: block;
+            }
+
+            .icon-wrapper {
+                position: absolute;
+                top: 0.75rem;
+                left: 0.75rem;
+                z-index: 2;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 52px;
+                height: 52px;
+                background-color: var(--project-white-primary-color);
+                border-radius: 6px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+
+                .strip-icon {
+                    font-size: 1.5rem;
+                    color: var(--project-green-primary-color);
+                    transition: transform 0.25s ease-in-out, color 0.25s ease-in-out;
+                    display: inline-flex;
+                }
             }
         }
     }
@@ -115,8 +110,7 @@
 
         .strip-card {
             .card-image-wrapper {
-                height: 210px;
-                margin-top: 0.65rem;
+                height: 250px;
             }
         }
     }
@@ -159,16 +153,6 @@
             padding: 1rem;
             flex: 1 0 auto;
 
-            .icon-wrapper {
-                margin-bottom: 1rem;
-                margin-top: 0.25rem;
-                flex-shrink: 0;
-
-                .strip-icon {
-                    font-size: 1.85rem;
-                }
-            }
-
             .strip-text-wrapper {
                 display: flex;
                 flex-direction: column;
@@ -176,26 +160,36 @@
                 justify-content: flex-start;
                 gap: 0.35rem;
                 text-align: left;
+                margin-top: 0.25rem;
 
                 .strip-title {
                     font-size: 1.15rem;
                     text-align: left;
                     line-height: 1.3;
-                    min-height: 3rem;
                 }
 
                 .strip-desc {
-                    font-size: 1rem;
                     line-height: 1.45;
                     text-align: left;
-                    height: 7.5rem;
+                    min-height: 7.5rem;
                 }
             }
 
             .card-image-wrapper {
                 margin: 0;
                 width: 100%;
-                height: 130px;
+                height: 250px;
+
+                .icon-wrapper {
+                    width: 44px;
+                    height: 44px;
+                    top: 0.6rem;
+                    left: 0.6rem;
+
+                    .strip-icon {
+                        font-size: 1.25rem;
+                    }
+                }
             }
         }
     }

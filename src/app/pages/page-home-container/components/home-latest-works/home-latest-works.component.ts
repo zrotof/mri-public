@@ -13,11 +13,12 @@ import {
 import { RouterLink } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ConvertStringLabelToFontawesomeIconPipe } from '../../../../core/pipes/convertStringLabelToFontawesomeIcon/convert-string-label-to-fontawesome-icon.pipe';
-import { isPlatformBrowser, NgOptimizedImage } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
 import { Draggable } from 'gsap/all';
-import { WorkTypeComponent } from '../../../../shared/components/work-type/work-type.component';
+import { ProjectCardComponent } from '../../../../shared/components/project-card/project-card.component';
 import { ProjectService } from '../../../../core/services/project/project.service';
+import { ProjectSummary } from '../../../../core/models/project';
 import { GsapSplitTextFadeInScrollTriggerDirective } from '../../../../shared/directives/gsap-split-text-fade-in-scroll-trigger/gsap-split-text-fade-in-scroll-trigger.directive';
 
 gsap.registerPlugin(Draggable);
@@ -40,10 +41,9 @@ interface HorizontalLoopConfig {
   styleUrls: ['./home-latest-works.component.scss'],
   encapsulation: ViewEncapsulation.None,
   imports: [
-    NgOptimizedImage,
     FontAwesomeModule,
     ConvertStringLabelToFontawesomeIconPipe,
-    WorkTypeComponent,
+    ProjectCardComponent,
     RouterLink,
     GsapSplitTextFadeInScrollTriggerDirective
   ],
@@ -59,12 +59,12 @@ export class HomeLatestWorksComponent implements AfterViewInit, OnDestroy {
   protected readonly latestWorks = this.projectService.getProjectsSummary(true);
 
   // Duplique la liste si moins de 6 éléments pour garantir une boucle infinie continue sans vide d'écran
-  protected readonly displayWorks = computed(() => {
+  protected readonly displayWorks = computed<ProjectSummary[]>(() => {
     const works = this.latestWorks();
     if (!works || works.length === 0) return [];
     if (works.length < 6) {
       const repeatFactor = Math.ceil(6 / works.length);
-      const list: typeof works = [];
+      const list: ProjectSummary[] = [];
       for (let i = 0; i < repeatFactor; i++) {
         list.push(...works);
       }

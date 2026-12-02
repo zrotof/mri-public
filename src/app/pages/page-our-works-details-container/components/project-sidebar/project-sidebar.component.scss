@@ -27,7 +27,6 @@
     ul {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
       list-style: none;
       padding: 0;
       margin: 0;
@@ -58,6 +57,7 @@
 
         &:hover {
           background: #f8fafc;
+
           .label {
             color: var(--project-green-primary-color);
             transform: translateX(3px);
@@ -66,10 +66,12 @@
 
         &.active {
           background: var(--project-green-secondary-color);
+
           .index {
             color: var(--project-green-primary-color);
             font-weight: 700;
           }
+
           .label {
             color: var(--project-green-primary-color);
             font-weight: 700;

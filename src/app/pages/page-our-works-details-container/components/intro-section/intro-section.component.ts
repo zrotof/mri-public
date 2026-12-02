@@ -1,8 +1,10 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
-import { Project, ProjectKeyFigure } from '../../../../core/models/project';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { MediaItem, Project, ProjectKeyFigure } from '../../../../core/models/project';
 import { BreadcrumbComponent, BreadcrumbItem } from '../../../../shared/components/breadcrumb/breadcrumb.component';
 import { ShareService } from '../../../../core/services/share/share.service';
+import { ConvertStringLabelToFontawesomeIconPipe } from '../../../../core/pipes/convertStringLabelToFontawesomeIcon/convert-string-label-to-fontawesome-icon.pipe';
 
 @Component({
   selector: 'app-intro-section',
@@ -12,7 +14,9 @@ import { ShareService } from '../../../../core/services/share/share.service';
   imports: [
     CommonModule,
     NgOptimizedImage,
-    BreadcrumbComponent
+    BreadcrumbComponent,
+    FontAwesomeModule,
+    ConvertStringLabelToFontawesomeIconPipe
   ]
 })
 
@@ -32,7 +36,7 @@ export class IntroSectionComponent {
     this.shareService.open({
       title: p.title,
       location: p.location,
-      imageUrl: this.images()[0] || p.coverImage,
+      imageUrl: this.images()[0]?.src,
       description: p.introDescription?.[0]
     });
   }
@@ -66,13 +70,8 @@ export class IntroSectionComponent {
     ];
   });
 
-  readonly images = computed<string[]>(() => {
-    const p = this.project();
-    if (!p) return [];
-    if (p.featuredImages && p.featuredImages.length > 0) {
-      return p.featuredImages;
-    }
-    return p.coverImage ? [p.coverImage] : [];
+  readonly images = computed<MediaItem[]>(() => {
+    return this.project()?.featuredImages ?? [];
   });
 
   nextSlide(): void {
@@ -113,8 +112,9 @@ export class IntroSectionComponent {
   getImageAlt(index: number): string {
     const p = this.project();
     if (!p) return 'Photo de réalisation de rénovation immobilière';
-    if (p.featuredImageAlts && p.featuredImageAlts[index]) {
-      return p.featuredImageAlts[index];
+    const alt = this.images()[index]?.alt;
+    if (alt) {
+      return alt;
     }
     return `${p.title} à ${p.location} - Vue ${index + 1}`;
   }

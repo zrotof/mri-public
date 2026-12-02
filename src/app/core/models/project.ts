@@ -29,6 +29,13 @@ export interface ProjectKeyFigure {
   value: string;  // ex: '350 m²'
 }
 
+export interface PropertySpecs {
+  bedrooms?: number;       // Ex: 5 (chambres)
+  bathrooms?: number;      // Ex: 3 (salles de bain)
+  roomsCount?: number;     // Ex: 8 (pièces)
+  area?: string;           // Ex: '350 m²'
+}
+
 /* ===========================
    COMMON STRUCTURES
 =========================== */
@@ -116,6 +123,17 @@ export type ProjectSection =
   | TestimonialSection;
 
 
+export interface ProjectSummary {
+  id: number;
+  slug: string;
+  title: string;
+  location: string;
+  featuredImages: MediaItem[];
+  shortDescription: string;
+  renovationTypes: string[];
+  specs?: PropertySpecs;
+}
+
 export interface Project {
   id: number;
   slug: string;
@@ -128,11 +146,11 @@ export interface Project {
   shortDescription: string;      // ✅ Pour cards / homepage
   introDescription: string[];    // ✅ Pour le haut de la page projet
 
-  featuredImages: string[];
-  featuredImageAlts?: string[];
-  coverImage?: string;
+  featuredImages: MediaItem[];
 
   renovationTypes: string[];
+
+  specs?: PropertySpecs;
 
   keyFigures: ProjectKeyFigure[];
 

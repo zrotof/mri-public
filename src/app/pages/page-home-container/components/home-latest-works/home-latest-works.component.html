@@ -7,9 +7,9 @@
             </h2>
 
             <p appGsapSplitTextFadeInScrollTrigger [isTextSplit]="false" [duration]="0.8" [delay]="0.25">
-                Nous avons eu l’occasion de travailler sur de nombreux projets, que ce soit auprès de société de
-                transport, de construction, d’enseigne du retail ou encore chez de nombreux particuliers. Découvrez
-                certains de nos projets ci-dessous.
+                Chaque projet que nous accompagnons, qu’il soit résidentiel ou professionnel, fait l’objet d’une
+                exigence constante en matière de qualité, de finitions et de respect des délais. Parcourez une
+                sélection de nos réalisations ci-dessous.
             </p>
 
             <a routerLink="/nos-realisations" class="btn-all-works">Voir toutes nos réalisations</a>
@@ -18,20 +18,7 @@
     <div class="carousel-wrapper">
         <div class="carousel-container" #carouselContainer (mouseenter)="pauseGallery()" (mouseleave)="resumeGallery()">
             @for (project of displayWorks(); track $index) {
-            <div class="work" [routerLink]="['nos-realisations', project.slug ]">
-                <div class="image-wrapper">
-                    <img [ngSrc]="project.coverImage" [alt]="project.title" fill>
-                    <ul class="renovation-types">
-                        @for (renovationType of project.renovationTypes; track $index) {
-                        <li><app-work-type [workType]="renovationType"></app-work-type></li>
-                        }
-                    </ul>
-                </div>
-                <div class="texts">
-                    <h3> {{project.title}} </h3>
-                    <button>Voir plus</button>
-                </div>
-            </div>
+            <app-project-card class="work" [project]="project" />
             }
         </div>
         <div class="buttons header-container">
